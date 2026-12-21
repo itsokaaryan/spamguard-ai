@@ -1,92 +1,41 @@
-# TF-IDF Spam Classifier
+# SpamGuard AI 🛡️
+### Intelligent SMS Spam Detection using Machine Learning
 
-A production-oriented SMS Spam Classification system built using **TF-IDF, Machine Learning, FastAPI, Streamlit, and Docker**.
+SpamGuard AI is a machine-learning-powered application that detects whether an SMS message is **Spam** or **Ham (Legitimate)**. It uses Natural Language Processing (NLP), TF-IDF vectorization, and a trained machine learning classifier to analyze messages and generate predictions.
 
-The application classifies text messages into two categories:
+The project combines a **FastAPI backend** with a **Streamlit frontend**, providing an interactive interface for real-time and batch SMS spam detection.
 
-- **Spam** – Unwanted or potentially fraudulent messages.
-- **Ham** – Legitimate messages.
+## 🚀 Features
 
-It uses a Scikit-learn Pipeline combining TF-IDF feature extraction (unigrams and bigrams) with a Multinomial Naive Bayes classifier. The trained model is served through a FastAPI backend, with a Streamlit frontend for interactive predictions.
+- **SMS Spam Detection:** Classifies messages as Spam or Ham.
+- **Machine Learning:** Uses TF-IDF for text feature extraction and a trained classification model.
+- **Prediction Confidence:** Displays confidence scores for predictions.
+- **Interactive Dashboard:** Streamlit-based graphical interface.
+- **REST API:** FastAPI backend for prediction requests.
+- **Batch Prediction:** Analyze multiple SMS messages through the API and frontend.
+- **Model Evaluation:** Includes model performance metrics.
+- **Docker Support:** Docker configuration for containerized execution.
 
----
+## 🛠️ Tech Stack
 
-## Features
-
-- SMS spam detection using TF-IDF.
-- Unigram and bigram text feature extraction.
-- Multinomial Naive Bayes classification.
-- Single-message prediction API.
-- Batch prediction API.
-- Prediction confidence scores.
-- Interactive Streamlit frontend.
-- REST API built with FastAPI.
-- Dockerized API and frontend.
-- Docker Compose orchestration.
-- Automated API tests using Pytest.
-- Health-check endpoint.
-- Non-root Docker container execution.
-
-## Tech Stack
-
-| Category | Technologies |
+| Technology | Purpose |
 |---|---|
-| Programming Language | Python 3.11 |
-| Machine Learning | Scikit-learn |
-| Feature Extraction | TF-IDF |
-| Classification | Multinomial Naive Bayes |
-| Backend | FastAPI |
-| Frontend | Streamlit |
-| Data Processing | Pandas |
-| Model Serialization | Joblib |
-| Containerization | Docker |
-| Orchestration | Docker Compose |
-| Testing | Pytest, HTTPX |
+| Python | Core programming language |
+| Scikit-learn | Machine learning |
+| TF-IDF | Text vectorization |
+| Pandas | Data processing |
+| FastAPI | Backend API |
+| Streamlit | Frontend dashboard |
+| Joblib | Model serialization |
+| Docker | Containerization |
 
-## System Architecture
+## 📂 Project Structure
 
 ```text
-             SMS Message
-                  |
-                  v
-          Streamlit Frontend
-                  |
-                  v
-             FastAPI
-                  |
-                  v
-          Input Validation
-                  |
-                  v
-           TF-IDF Vectorizer
-                  |
-                  v
-       Multinomial Naive Bayes
-                  |
-                  v
-          Prediction Result
-                  |
-          +-------+-------+
-          |               |
-          v               v
-         HAM             SPAM
-          |
-          v
-     Confidence Score
-```
-
-## Project Structure
-
-```text
-tfidf-spam-classifier/
-│
-├── .devcontainer/
-│   ├── Dockerfile
-│   ├── devcontainer.json
-│   └── devcontainer-lock.json
+spamguard-ai/
 │
 ├── data/
-│   └── .gitkeep
+│   └── SMSSpamCollection
 │
 ├── models/
 │   ├── spam_classifier.joblib
@@ -96,274 +45,160 @@ tfidf-spam-classifier/
 ├── src/
 │   ├── __init__.py
 │   ├── download_data.py
-│   ├── train.py
-│   └── main.py
+│   ├── main.py
+│   └── train.py
 │
 ├── tests/
 │   └── test_api.py
 │
 ├── app.py
+├── run.py
 ├── Dockerfile
 ├── Dockerfile.streamlit
 ├── docker-compose.yml
 ├── requirements.txt
-├── .dockerignore
-├── .gitignore
 └── README.md
 ```
 
-## Machine Learning Pipeline
-
-The classification pipeline consists of two major components:
-
-**1. TF-IDF Vectorization**
-
-Converts text messages into numerical feature vectors using Term Frequency–Inverse Document Frequency.
-
-Configuration:
-- Unigrams and bigrams
-- Maximum features: 10,000
-- Minimum document frequency: 2
-- Sublinear term frequency enabled
-
-**2. Multinomial Naive Bayes**
-
-The extracted TF-IDF features are passed to a Multinomial Naive Bayes classifier.
-
-Configuration:
-- Alpha: 0.5
-
-The complete fitted pipeline is saved using Joblib and reused during inference.
-
-## Model Evaluation
-
-The model was evaluated on a held-out test dataset.
-
-| Metric | Result |
-|---|---:|
-| Accuracy | 98% |
-| Ham Precision | 0.98 |
-| Ham Recall | 1.00 |
-| Ham F1-score | 0.99 |
-| Spam Precision | 0.99 |
-| Spam Recall | 0.86 |
-| Spam F1-score | 0.92 |
-
-**Test dataset:** 1,115 messages  
-- Ham: 966
-- Spam: 149
-
-These results represent one evaluation split. Performance may vary on new messages and real-world data.
-
-## Getting Started
-
-### Prerequisites
-
-Install the following:
-
-- Python 3.11
-- Git
-- Docker Engine
-- Docker Compose
+## ⚙️ Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/anshusharma2033/tfidf-spam-classifier.git
-
-cd tfidf-spam-classifier
+git clone https://github.com/itsokaaryan/spamguard-ai.git
 ```
 
-### 2. Create a virtual environment
+### 2. Navigate to the project directory
 
 ```bash
-python3 -m venv .venv
+cd spamguard-ai
+```
+
+### 3. Create a virtual environment (optional)
+
+```bash
+python -m venv venv
 ```
 
 Activate it:
 
+**Windows**
 ```bash
-source .venv/bin/activate
+venv\Scripts\activate
 ```
 
-### 3. Install dependencies
+**Linux / macOS**
+```bash
+source venv/bin/activate
+```
+
+### 4. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### 4. Download the dataset
+### 5. Run the application
+
+Start both the FastAPI backend and Streamlit frontend using:
 
 ```bash
-python -m src.download_data
+python run.py
 ```
 
-This downloads the UCI SMS Spam Collection dataset into the `data/` directory.
+The application will start the following services:
 
-### 5. Train the model
+| Service | URL |
+|---|---|
+| Streamlit Frontend | http://localhost:8501 |
+| FastAPI Backend | http://localhost:8000 |
+| API Documentation | http://localhost:8000/docs |
 
-```bash
-python -m src.train
-```
+Keep the terminal running while using the application.
 
-The training process generates:
+## 🔌 API Endpoints
 
-- `models/spam_classifier.joblib`
-- `models/metrics.json`
-
-The repository also contains a previously trained model artifact.
-
-## Running the API
-
-Start the FastAPI development server:
-
-```bash
-uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
-```
-
-API documentation:
-
-http://localhost:8000/docs
-
-Health check:
-
-http://localhost:8000/health
-
-### API Endpoints
+The FastAPI backend provides the following endpoints:
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/health` | API and model health |
-| POST | `/predict` | Single-message prediction |
-| POST | `/predict/batch` | Batch-message prediction |
-| GET | `/docs` | Swagger API documentation |
+| GET | `/health` | Check API and model status |
+| POST | `/predict` | Predict a single SMS message |
+| POST | `/predict/batch` | Predict multiple SMS messages |
 
-### Single Prediction Example
+### Example: Single Message Prediction
 
-Request:
+**Request**
 
-```bash
-curl -X POST "http://localhost:8000/predict" \
--H "Content-Type: application/json" \
--d '{"text":"Congratulations! You have won a free prize. Claim now!"}'
+```json
+{
+  "text": "Congratulations! You have won a free prize. Claim now!"
+}
 ```
 
-Example response:
+**Example response**
 
 ```json
 {
   "label": "spam",
   "is_spam": true,
-  "confidence": 0.97
+  "confidence": 0.98
 }
 ```
 
-The response is illustrative. Actual predictions and confidence scores depend on the input.
+*Note: This is an illustrative response. Actual predictions and confidence scores depend on the trained model.*
 
-### Batch Prediction Example
+## 🧠 How It Works
 
-```bash
-curl -X POST "http://localhost:8000/predict/batch" \
--H "Content-Type: application/json" \
--d '{"texts":["Hey, are we meeting today?","Claim your free cash prize now"]}'
-```
+1. **Input:** The user enters an SMS message.
+2. **Preprocessing:** The text is prepared for machine learning.
+3. **TF-IDF Vectorization:** Text is converted into numerical features.
+4. **Classification:** The trained machine learning model analyzes the features.
+5. **Prediction:** The application returns Spam or Ham with a confidence score.
+6. **Display:** The Streamlit dashboard presents the result.
 
-## Running the Streamlit Frontend
+## 📊 Dataset
 
-The project includes a Streamlit interface for interacting with the spam classification API.
+The project uses the SMS Spam Collection dataset, containing SMS messages labeled as:
 
-When running the complete application through Docker Compose, access:
+- **Ham:** Legitimate messages.
+- **Spam:** Unwanted or fraudulent messages.
 
-http://localhost:8501
+The dataset is used to train and evaluate the classification model.
 
-The API is available at:
+## 🐳 Docker Support
 
-http://localhost:8000
+The repository includes Docker configuration files for containerized deployment.
 
-## Docker Deployment
-
-Build and start the API and Streamlit services:
-
-```bash
-docker compose up --build -d
-```
-
-Check running containers:
+Docker Compose configuration:
 
 ```bash
-docker compose ps
+docker compose up --build
 ```
 
-View API logs:
+Refer to `docker-compose.yml` for the configured services and port mappings.
 
-```bash
-docker compose logs -f spam-api
-```
+## 🔮 Future Improvements
 
-Check API health:
+- Improve model performance through experimentation with different algorithms.
+- Add prediction history with database integration.
+- Add user authentication.
+- Improve dashboard analytics and visualizations.
+- Deploy the application to a cloud platform.
+- Add more advanced NLP techniques.
 
-```bash
-curl http://localhost:8000/health
-```
+## 👨‍💻 Maintainer
 
-The Docker setup includes:
-- Separate API and Streamlit containers.
-- Docker Compose service orchestration.
-- API health checks.
-- Non-root user execution for the API container.
-- Restart policies.
+**Aaryan Singh**
 
-To stop the application:
+GitHub: [@itsokaaryan](https://github.com/itsokaaryan)
 
-```bash
-docker compose down
-```
+Repository: [SpamGuard AI](https://github.com/itsokaaryan/spamguard-ai)
 
-## Running Tests
+## 🙌 Acknowledgements
 
-Run the API test suite:
-
-```bash
-python -m pytest -v
-```
-
-Tests cover:
-- Health endpoint.
-- Single-message prediction.
-- Batch prediction.
-- Blank input validation.
-- Missing input validation.
-- Invalid input type validation.
-- Empty text inside batch requests.
-
-## Production Considerations
-
-- The same fitted TF-IDF pipeline is used during training and inference.
-- Input length and batch size are bounded.
-- Model artifacts should come from trusted sources.
-- Confidence scores are not guarantees of prediction correctness.
-- Model quality should be validated on representative, recent datasets.
-- Public deployment should include authentication, HTTPS, rate limiting, monitoring, and model/data drift checks.
-
-This project is a practical machine learning deployment baseline, not a complete enterprise security solution.
-
-## Future Improvements
-
-- GitHub Actions for automated testing and CI.
-- Model monitoring and drift detection.
-- Improved spam detection using advanced NLP techniques.
-- Model versioning and experiment tracking.
-- Cloud deployment.
-- Authentication and API rate limiting.
-
-## Author
-
-**Anshu Sharma**
-
-B.Tech – Artificial Intelligence and Data Science
-
-GitHub: https://github.com/anshusharma2033
+This project was initially based on the work of [Anshu Sharma](https://github.com/anshusharma2033/tfidf-spam-classifier) and has been adapted and extended with changes to the application interface, execution workflow, and project documentation.
 
 ---
 
-If you find this project useful, consider giving the repository a ⭐ on GitHub.
+⭐ If you find this project interesting, consider giving the repository a star!
